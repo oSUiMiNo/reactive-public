@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T21:32:42.421Z",
+  "updatedAt": "2026-12-01T21:33:32.160Z",
   "observables": {
     "obs-105a4eee": "沖縄物件"
   },
@@ -14,6 +14,17 @@
         "index.html"
       ],
       "bytes": 1164248
+    },
+    {
+      "obs": "obs-105a4eee",
+      "id": "mail-dock-2026-12-02",
+      "title": "メールのやり取り（12/02 06:32 時点）",
+      "updatedAt": "2026-12-01T21:33:32.160Z",
+      "revision": "20261202-063332",
+      "files": [
+        "index.html"
+      ],
+      "bytes": 1164280
     }
   ]
 }
