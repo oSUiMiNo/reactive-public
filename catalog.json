@@ -1,18 +1,5 @@
 {
-  "updatedAt": "2026-12-01T08:03:56.900Z",
+  "updatedAt": "2026-12-01T08:04:29.854Z",
   "subs": {},
-  "docs": [
-    {
-      "sub": "sub-test",
-      "id": "sample",
-      "title": "動作確認の見本",
-      "updatedAt": "2026-12-01T08:03:56.900Z",
-      "revision": "20261201-170356",
-      "files": [
-        "assets/pic.svg",
-        "index.html"
-      ],
-      "bytes": 618
-    }
-  ]
+  "docs": []
 }
