@@ -1,17 +1,5 @@
 {
-  "updatedAt": "2026-12-01T08:47:02.802Z",
+  "updatedAt": "2026-12-01T08:47:42.259Z",
   "subs": {},
-  "docs": [
-    {
-      "sub": "sub-test",
-      "id": "auto-push",
-      "title": "自動 push の見本",
-      "updatedAt": "2026-12-01T08:47:02.802Z",
-      "revision": "20261201-174702",
-      "files": [
-        "index.html"
-      ],
-      "bytes": 205
-    }
-  ]
+  "docs": []
 }
