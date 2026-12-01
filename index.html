@@ -87,13 +87,18 @@ h1 { font-size: 22px; font-weight: 650; letter-spacing: 0.01em; margin: 0; }
 <main class="page">
   <header class="head">
     <h1>資料置き場</h1>
-    <span class="count" data-count>0件</span>
+    <span class="count" data-count>1件</span>
   </header>
   <div class="search">
     <input id="q" type="search" placeholder="題名・プロジェクトで絞る" aria-label="資料を絞る" autocomplete="off">
   </div>
   <p class="empty" data-empty hidden>見つかりません</p>
-      <p class="empty">まだ資料がありません</p>
+      <section class="group" data-group>
+        <h2 class="group-name">sub-test<span class="group-count">1</span></h2>
+        <ul class="docs">
+        <li><a class="doc" href="p/sub-test/auto-push/"><span class="doc-title">自動 push の見本</span><span class="doc-date">2026/12/01</span></a></li>
+        </ul>
+      </section>
 </main>
 <script>
 (() => {
