@@ -87,13 +87,18 @@ h1 { font-size: 22px; font-weight: 650; letter-spacing: 0.01em; margin: 0; }
 <main class="page">
   <header class="head">
     <h1>資料置き場</h1>
-    <span class="count" data-count>0件</span>
+    <span class="count" data-count>1件</span>
   </header>
   <div class="search">
     <input id="q" type="search" placeholder="題名・プロジェクトで絞る" aria-label="資料を絞る" autocomplete="off">
   </div>
   <p class="empty" data-empty hidden>見つかりません</p>
-      <p class="empty">まだ資料がありません</p>
+      <section class="group" data-group>
+        <h2 class="group-name">沖縄物件<span class="group-count">1</span></h2>
+        <ul class="docs">
+        <li><a class="doc" href="p/obs-105a4eee/kanri-test/"><span class="doc-title">置き場所の試験（一時）</span><span class="doc-date">2026/12/02</span></a></li>
+        </ul>
+      </section>
 </main>
 <script>
 (() => {
