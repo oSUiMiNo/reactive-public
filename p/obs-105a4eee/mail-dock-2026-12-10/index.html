@@ -89,7 +89,10 @@ a.chip:hover{filter:brightness(1.12);text-decoration:underline}
 .lr{display:flex;align-items:center;gap:4px;min-width:0;max-width:100%}
 .kt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px}
 .kt .pl{flex:1 1 10em;min-width:0;font-size:15.5px;line-height:1.45;font-weight:700}
-.kt .money{flex:0 1 auto;margin:0 0 0 auto;justify-content:flex-end;max-width:100%}
+/* 金額の頭をそろえる（2026-12-10 利用者の指示「金額表記の頭が揃っていない」）。
+   金額の塊の幅を決め打ちにして右端に寄せ、中身は左から並べる。塊の幅がどのカードでも同じなので、
+   右端をそろえた塊の左端＝金額の頭も、カードをまたいでそろう */
+.kt .money{flex:none;margin:0 0 0 auto;justify-content:flex-start;width:210px;max-width:100%}
 .kbody{display:flex;align-items:flex-end;gap:4px;margin-top:4px}
 .kbody .kb{flex:1 1 auto;min-width:0;display:block;color:inherit;text-decoration:none}
 .kicons{display:flex;gap:2px;flex:none}
@@ -103,10 +106,11 @@ a.chip:hover{filter:brightness(1.12);text-decoration:underline}
 .tel .li{width:100%}
 .tel .lr{width:100%;justify-content:space-between}
 .ngline .ll{gap:14px 22px}
-.money{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
-.yen{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+/* 金額（.yen）は幅を決め打ちにして、桁数が違っても頭が動かないようにする。種類（.kind）はその右に固定の位置で置く */
+.money{display:flex;align-items:baseline;gap:8px;flex-wrap:nowrap;margin-top:2px}
+.yen{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;flex:none;min-width:134px;white-space:nowrap}
 .yen.pend{font-size:17px;color:var(--ink2)}
-.kind{font-size:12.5px;color:var(--ink2)}
+.kind{font-size:12.5px;color:var(--ink2);flex:none;white-space:nowrap}
 .bar{position:relative;height:9px;border-radius:5px;background:var(--s3);margin:7px 0 7px}
 .bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--c)}
 .bar .fill.est{background:repeating-linear-gradient(135deg,var(--c) 0 5px,transparent 5px 9px);outline:1px solid var(--c);outline-offset:-1px}
@@ -177,7 +181,7 @@ pre{white-space:pre-wrap;word-break:break-word;margin:6px 0 0;padding:12px 14px;
 .foot{margin-top:44px;color:var(--ink2);font-size:14px}
 /* 広い画面では、カードの中身を左・ボタンを右に置いて、縦を詰める */
 @media (max-width:900px){.board{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr;grid-template-areas:"hl" "refs" "hs"}.hsteps{grid-template-columns:1fr;padding:14px 16px 16px;gap:12px 18px}.tiles2 .tel.wide{grid-column:span 2}}
-@media (max-width:640px){.ls{padding:12px 16px 14px}.ll{flex-direction:column}.board{grid-template-columns:1fr}.cb.two{grid-template-columns:1fr}.rg{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}.bub{max-width:92%}.hero{padding:20px 18px}.hero .refs{grid-template-columns:1fr 1fr}.hero figure label{height:220px}.tiles2 .tel.wide{grid-column:auto}.tel.wide .ll{grid-template-columns:1fr}}
+@media (max-width:640px){.kt .pl{flex:1 1 100%}.ls{padding:12px 16px 14px}.ll{flex-direction:column}.board{grid-template-columns:1fr}.cb.two{grid-template-columns:1fr}.rg{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}.bub{max-width:92%}.hero{padding:20px 18px}.hero .refs{grid-template-columns:1fr 1fr}.hero figure label{height:220px}.tiles2 .tel.wide{grid-column:auto}.tel.wide .ll{grid-template-columns:1fr}}
 </style></head><body><main>
 <div class="top"><b>沖縄マンスリー探し</b><span>12/10 00:08 時点・名前と電話とメールは〇〇に伏せています</span></div>
 <h1>12/18 から入れるのはプティマカロン1件。1/24 からなら南（90万円ちょうど）、1/16 からならアルセ琉球です</h1>
