@@ -177,7 +177,7 @@ details p, details li { font-size: 14px; color: var(--sub); }
 </section>
 
 <section>
-  <h2>今回直した4つ（コミットは5件。1件は画面の試験）</h2>
+  <h2>今回直した4つ（コミットは6件。2件は試験）</h2>
   <div class="list">
     <div class="item"><h3><span class="chip done">直した</span>溜まった実行を小分けにして追いつく。要望の扱いも指示文に足した</h3><p>記録係への1回の依頼を約4.5万字・60件までにし、残りは成功のあとに自動で次の仕事へ置く。本物の台帳で測ると、あるオブザーバブルの未記録 159件（約13.2万字）は4回で追いつく。全体では未記録が460件（18のオブザーバブル）ある。記録係への指示文には、チャットの要望は古い条件より優先する・変えた日付と前の値を残す・確かめないまま「変わっていない」と書かない、を足した。</p></div>
     <div class="item"><h3><span class="chip done">直した</span>記録係が3回続けて失敗したら、画面に出す</h3><p>実行の専用ページの「記憶」のタブに印と文が出る。<code>/api/health</code> にも出る。今までは、記憶のタブを開かないと分からなかった。</p></div>
@@ -201,7 +201,7 @@ details p, details li { font-size: 14px; color: var(--sub); }
   <ol>
     <li><span class="tag">あなた</span>場所は <code>~/Dev/Reactive</code>（Reactive の本体のフォルダ）。12/6 から未コミットの直しがある。重なっているのは、チャット画面の部品 <code>web/src/components/ChatTab.tsx</code> と、試験 <code>e2e/chat.spec.ts</code>・<code>e2e/embed.spec.ts</code></li>
     <li><span class="tag">あなた</span>コミットする。迷ったらコミット（あとから戻せる。捨てると戻せない）。やり方が分からなければ、そのフォルダで Claude Code を開き、「未コミットの直しを作業別にコミットして」と頼む</li>
-    <li><span class="tag">自動</span>頼み4が本番に入る → 今回のコミット5件を入れた最新の版の頼みが置かれる → 自動検査（関所）を通れば本番に入り、記録係が溜まった実行に追いつく</li>
+    <li><span class="tag">自動</span>頼み4が本番に入る → 今回のコミット6件を入れた最新の版の頼みが置かれる → 自動検査（関所）を通れば本番に入り、記録係が溜まった実行に追いつく</li>
     <li><span class="tag">あなた・任意</span>システムプロンプトの古い日付を、最近の要望に合わせて直す</li>
   </ol>
   <p class="note" style="margin-top:12px">進み具合：Reactive の一覧の頭にある芽のボタンを開くと、自動点検の「見てほしいこと」に待ちの理由が出る。<code>/api/health</code> の <code>commit</code> が <code>207b7f5</code> から変われば、本番に入った。最新の頼みも関所の画面の試験を通る必要があり、通る保証はまだ無い（12/2 の頼み3は、そこで落ちた）。</p>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactive 総点検：経緯が古いままだった原因と、まとめて直した所（2026-12-11）</title>
+<style>
+:root {
+  --bg: #f3f4f7;
+  --surface: #ffffff;
+  --sunk: #e9ecf2;
+  --text: #1c2230;
+  --sub: #566074;
+  --bad: #b8400b;
+  --bad-bg: #fde9dc;
+  --ok: #14683f;
+  --ok-bg: #dff3e8;
+  --warn: #7a5600;
+  --warn-bg: #fff1c9;
+  --accent: #2250d0;
+  --accent-bg: #e3eaff;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151922;
+    --surface: #1e2430;
+    --sunk: #262d3b;
+    --text: #e8ecf4;
+    --sub: #a2adc2;
+    --bad: #ffa273;
+    --bad-bg: #3b261a;
+    --ok: #74d6a0;
+    --ok-bg: #1b3326;
+    --warn: #f0c95c;
+    --warn-bg: #3a3218;
+    --accent: #93b3ff;
+    --accent-bg: #222e52;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+main { max-width: 880px; margin: 0 auto; padding: 32px 20px 72px; }
+h1 { font-size: 26px; line-height: 1.4; margin: 0 0 12px; }
+h2 { font-size: 20px; line-height: 1.5; margin: 0 0 14px; }
+p { margin: 0 0 10px; }
+.date { color: var(--sub); font-size: 14px; margin: 0 0 20px; }
+.lead { background: var(--surface); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 20px; }
+.lead p:last-child { margin-bottom: 0; }
+.terms { display: grid; gap: 8px; margin: 14px 0 0; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .terms { grid-template-columns: 1fr 1fr; } }
+.term { background: var(--sunk); border-radius: 10px; padding: 8px 12px; font-size: 14px; line-height: 1.6; }
+.term b { display: block; }
+.status { background: var(--warn-bg); color: var(--warn); border-radius: var(--radius); padding: 14px 18px; margin: 0 0 24px; font-weight: 700; }
+.status span { display: block; font-weight: 400; margin-top: 4px; }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 0 0 32px; }
+.tile { background: var(--surface); border-radius: var(--radius); padding: 16px 18px; }
+.tile .num { font-size: 34px; font-weight: 800; line-height: 1.2; }
+.tile .num small { font-size: 16px; font-weight: 600; margin-left: 2px; }
+.tile.bad .num { color: var(--bad); }
+.tile .what { font-size: 14px; color: var(--sub); margin-top: 6px; }
+section { background: var(--surface); border-radius: var(--radius); padding: 22px 22px 18px; margin: 0 0 20px; }
+.flow { display: grid; gap: 8px; margin: 14px 0; }
+.step { background: var(--sunk); border-radius: 12px; padding: 10px 14px; }
+.step.broken { background: var(--bad-bg); color: var(--bad); font-weight: 700; }
+.step small { display: block; font-weight: 400; font-size: 13px; color: var(--sub); }
+.step.broken small { color: var(--bad); }
+.arrow { text-align: center; color: var(--sub); line-height: 1; font-size: 18px; }
+.arrow .h { display: none; }
+@media (min-width: 760px) {
+  .flow { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; align-items: stretch; }
+  .arrow { align-self: center; }
+  .arrow .h { display: inline; }
+  .arrow .v { display: none; }
+}
+.timeline { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.timeline li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; }
+.timeline .day { background: var(--sunk); border-radius: 8px; padding: 2px 0; text-align: center; font-weight: 700; font-size: 14px; }
+.timeline .bad .day { background: var(--bad-bg); color: var(--bad); }
+.timeline .txt { padding-top: 2px; }
+.list { display: grid; gap: 10px; margin: 6px 0 0; }
+.item { background: var(--sunk); border-radius: 12px; padding: 12px 14px; }
+.item h3 { margin: 0 0 4px; font-size: 16px; }
+.item p { margin: 0; font-size: 15px; }
+.chip { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; margin-right: 8px; vertical-align: 1px; }
+.chip.done { background: var(--ok-bg); color: var(--ok); }
+.chip.open { background: var(--warn-bg); color: var(--warn); }
+.todo-box { background: var(--accent-bg); border-radius: var(--radius); padding: 18px 20px; }
+.todo-box h2 { color: var(--accent); }
+.todo-box ol { margin: 8px 0 0; padding-left: 22px; }
+.todo-box li { margin: 0 0 8px; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 0 8px; margin-right: 6px; background: var(--surface); color: var(--accent); }
+code { background: var(--sunk); border-radius: 6px; padding: 1px 6px; font-size: 14px; word-break: break-all; }
+.note { color: var(--sub); font-size: 14px; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: var(--sub); font-size: 14px; }
+details p, details li { font-size: 14px; color: var(--sub); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>経緯が古いままだった原因は、記録係が10日間1回も成功していなかったこと</h1>
+<p class="date">Reactive 総点検レポート　2026年12月11日</p>
+
+<div class="lead">
+  <p>利用者（あなた）が自動点検に、「最近出した要望が、経緯に反映されないことがある。Reactive の仕組みを総点検して直して」と頼んだ。原因を見つけて、直しを作った（コミット済み）。<b>ただし本番にはまだ入っていない。</b></p>
+  <div class="terms">
+    <div class="term"><b>Reactive</b>決めた時刻に Claude Code を自動で動かすアプリ</div>
+    <div class="term"><b>オブザーバブル</b>Reactive で作る「定期のお仕事」1つ。1つにつき、会話の窓（カード）が1つ動く</div>
+    <div class="term"><b>カード</b>AgentDashboard の上で動く、Claude Code の会話1つ</div>
+    <div class="term"><b>経緯</b>前の会話が消えても続きができるよう残す要約。「ざっくり経緯」「最近の経緯」の2ファイル。新しい会話の最初に添える</div>
+    <div class="term"><b>記録係</b>実行のたびに、AI に経緯を書き直させる仕組み</div>
+    <div class="term"><b>本番</b>いま実際に動いている Reactive。master というコードの版で動いている</div>
+    <div class="term"><b>自動点検</b>Reactive 自身を Claude Code が調べて直す仕組み。このレポートを作ったのもこれ</div>
+    <div class="term"><b>作業ツリー</b>自動点検のチャットが直しを書く、本番とは別のコードの置き場所</div>
+    <div class="term"><b>取り込みの頼み</b>作業ツリーの直しを本番へ入れる申請。番号が付く（頼み4 など）。自動検査（関所）を通れば自動で入り、人の承認は要らない</div>
+  </div>
+</div>
+
+<div class="status">
+  直しは作業ツリーにコミットした。本番には入っていない
+  <span>あなたがやるのは、いちばん下の手順1・2だけ。やると本番へ入る道が開く。入るかは自動検査を通るかで決まる</span>
+</div>
+
+<div class="tiles">
+  <div class="tile bad">
+    <div class="num">458<small>件</small></div>
+    <div class="what">記録係の起動1回を1件と数えた失敗の数（12/1 9:15 〜 12/11 14:22）。成功は0件</div>
+  </div>
+  <div class="tile bad">
+    <div class="num">約31<small>回</small></div>
+    <div class="what">12/1〜12/10 に、経緯を添えて新しい会話を始めた回数。毎回、11/30 時点の古い経緯だった</div>
+  </div>
+  <div class="tile bad">
+    <div class="num">0<small>件</small></div>
+    <div class="what">12/1 以降に置かれた取り込みの頼み3件（頼み2〜4）のうち、本番に入った数</div>
+  </div>
+</div>
+
+<section>
+  <h2>原因：記録係の起動のしかたが、利用者の設定を読まず、使うモデルを見つけられなかった</h2>
+  <div class="flow">
+    <div class="step">あなたがチャットで要望を出す<small>例：予定の日付を変える</small></div>
+    <div class="arrow"><span class="h">→</span><span class="v">↓</span></div>
+    <div class="step">実行の記録に残る<small>Reactive の記録（台帳）には入っている</small></div>
+    <div class="arrow"><span class="h">→</span><span class="v">↓</span></div>
+    <div class="step broken">記録係が経緯を書き直す<small>ここで毎回失敗</small></div>
+    <div class="arrow"><span class="h">→</span><span class="v">↓</span></div>
+    <div class="step">経緯が 11/30 時点のまま<small>新しい会話の最初に添える物</small></div>
+  </div>
+  <p>記録係は、Claude Code を「プロジェクトと手元の設定だけ」読む形で起動していた。使う外部モデル（deepseek-v4.1-flash）の接続先は、あなたの Claude Code の設定ファイルにある。それを読まないので、「そのモデルは使えない」で毎回止まった。</p>
+  <p class="note">失敗458件の内訳：モデルを使えない446件・週の利用上限12件。失敗が始まった 12/1 9:15 の約25分前（8:51）に、モデルの設定を役割ごとの指定に変える直しが本番の版（master）に入っている。時刻の一致から見た推測で、記録係のモデルが切り替わった瞬間そのものは確かめていない。本物の claude で、旧い起動の引数は失敗し、直した引数は成功することを1回ずつ確かめた。</p>
+</section>
+
+<section>
+  <h2>本番へ入る道は、12/3 から8日間止まったままだった</h2>
+  <ul class="timeline">
+    <li class="bad"><span class="day">12/1</span><span class="txt">記録係が失敗し続け始める。以降、1回も成功していない</span></li>
+    <li><span class="day">12/2</span><span class="txt">自動点検の直し（頼み2・頼み3）が、本番へ入れる前の検査で取り下げられた</span></li>
+    <li><span class="day">12/3</span><span class="txt">チャットで頼まれた直しが、頼み4になった</span></li>
+    <li class="bad"><span class="day">12/6</span><span class="txt">本体のフォルダに、別セッションの未コミットの直しが残った。チャット画面の部品とその試験の3ファイルが頼み4と重なり、頼み4は「空き待ち」になった（今も続いている）</span></li>
+    <li><span class="day">12/8</span><span class="txt">原因そのものの直し（記録係の起動のしかた）を、作業ツリーに入れた。ただし頼み4の中身には入っていない</span></li>
+    <li class="bad"><span class="day">12/11</span><span class="txt">本番は、まだ <code>207b7f5</code> のまま</span></li>
+  </ul>
+  <details>
+    <summary>なぜ待つのか</summary>
+    <p>本番の常駐サーバは、本体のフォルダのファイルをそのまま動かす。そこに未コミットの直しがあり、取り込みが同じファイルを書き換えるときは、人の直しを消さないために、取り込みが待つ。待つ決まり自体は正しい。足りなかったのは、待っていることを、あなたが見る所へ出すことだった。</p>
+  </details>
+</section>
+
+<section>
+  <h2>今回直した4つ（コミットは6件。2件は試験）</h2>
+  <div class="list">
+    <div class="item"><h3><span class="chip done">直した</span>溜まった実行を小分けにして追いつく。要望の扱いも指示文に足した</h3><p>記録係への1回の依頼を約4.5万字・60件までにし、残りは成功のあとに自動で次の仕事へ置く。本物の台帳で測ると、あるオブザーバブルの未記録 159件（約13.2万字）は4回で追いつく。全体では未記録が460件（18のオブザーバブル）ある。記録係への指示文には、チャットの要望は古い条件より優先する・変えた日付と前の値を残す・確かめないまま「変わっていない」と書かない、を足した。</p></div>
+    <div class="item"><h3><span class="chip done">直した</span>記録係が3回続けて失敗したら、画面に出す</h3><p>実行の専用ページの「記憶」のタブに印と文が出る。<code>/api/health</code> にも出る。今までは、記憶のタブを開かないと分からなかった。</p></div>
+    <div class="item"><h3><span class="chip done">直した</span>保険：AI を通さず、直近の要望を新しい会話へ添える</h3><p>記録係が止まっていても、チャットや「今すぐ実行」で打った直近10件の指示を、新しい会話の最初に原文のまま添える。</p></div>
+    <div class="item"><h3><span class="chip done">直した</span>自動点検のチャットの前置きに、取り込みの状況を毎回入れる</h3><p>前置きは、サーバがチャットの本文の前に毎回付ける説明。そこに「本番に入っていない直し」「待っている頼みと理由」を機械的に入れる。直したと報告するときは、本番に入ったかを先頭に書かせる。待ちの理由は進化の画面には出ていたが、チャットの報告には出ていなかった。</p></div>
+  </div>
+  <p class="note" style="margin-top:12px">あわせて、繰り返し使えるコツ2件（直しが本番に入ったかをコミットの所属で確かめる・本体フォルダの古い未コミットが取り込みを止める）を、自動点検のノウハウに残した。</p>
+</section>
+
+<section>
+  <h2>見つけたが、今回は直していないこと</h2>
+  <div class="list">
+    <div class="item"><h3><span class="chip open">要調査</span>「指示がカードに届かなかった」で失敗する実行が、12/8 から増えた</h3><p>12/1〜12/7 は0件。12/8〜12/10 は8件（5つのオブザーバブル）。経緯の有無との関係は薄そうだが、原因は確定していない。カードへの打ち込みの作りを、推測で直すと動いている実行を止める恐れがあるので、次の自動点検で調べる。</p></div>
+    <div class="item"><h3><span class="chip open">あなたが直す</span>該当オブザーバブルのシステムプロンプトに、古い日付の条件が残っている</h3><p>システムプロンプトはあなたのものなので、書き換えていない。経緯が新しくなっても、新しい会話の最初の指示に古い条件が混ざる。要望に合わせて直す。</p></div>
+    <div class="item"><h3><span class="chip open">据え置き</span>頼み4が指す版に、記録係の直しが入っていない</h3><p>頼み4は 12/3 に作った版を指す。重なりが解けて頼み4が入ったあと、最新の版の頼みが自動で置かれ、そこでもう1回、自動検査から切り替えまで通る。取り込みの切り替えの仕組みは、自動点検の守りの中心なので、今回は変えない。</p></div>
+  </div>
+</section>
+
+<div class="todo-box">
+  <h2>あなたがやること：本体のフォルダに残っている、別セッションの未コミットの直しをコミットする</h2>
+  <ol>
+    <li><span class="tag">あなた</span>場所は <code>~/Dev/Reactive</code>（Reactive の本体のフォルダ）。12/6 から未コミットの直しがある。重なっているのは、チャット画面の部品 <code>web/src/components/ChatTab.tsx</code> と、試験 <code>e2e/chat.spec.ts</code>・<code>e2e/embed.spec.ts</code></li>
+    <li><span class="tag">あなた</span>コミットする。迷ったらコミット（あとから戻せる。捨てると戻せない）。やり方が分からなければ、そのフォルダで Claude Code を開き、「未コミットの直しを作業別にコミットして」と頼む</li>
+    <li><span class="tag">自動</span>頼み4が本番に入る → 今回のコミット6件を入れた最新の版の頼みが置かれる → 自動検査（関所）を通れば本番に入り、記録係が溜まった実行に追いつく</li>
+    <li><span class="tag">あなた・任意</span>システムプロンプトの古い日付を、最近の要望に合わせて直す</li>
+  </ol>
+  <p class="note" style="margin-top:12px">進み具合：Reactive の一覧の頭にある芽のボタンを開くと、自動点検の「見てほしいこと」に待ちの理由が出る。<code>/api/health</code> の <code>commit</code> が <code>207b7f5</code> から変われば、本番に入った。最新の頼みも関所の画面の試験を通る必要があり、通る保証はまだ無い（12/2 の頼み3は、そこで落ちた）。</p>
+</div>
+
+</main>
+</body>
+</html>

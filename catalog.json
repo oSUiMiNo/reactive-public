@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T06:42:36.425Z",
+  "updatedAt": "2026-12-11T06:43:57.782Z",
   "observables": {
     "obs-105a4eee": "沖縄物件",
     "obs-0eb1375c": "自動点検"
@@ -9,12 +9,12 @@
       "obs": "obs-0eb1375c",
       "id": "reactive-audit-2026-12-11",
       "title": "Reactive 総点検：経緯が古いままだった原因と、まとめて直した所",
-      "updatedAt": "2026-12-11T06:42:36.425Z",
-      "revision": "20261211-154236",
+      "updatedAt": "2026-12-11T06:43:57.782Z",
+      "revision": "20261211-154357",
       "files": [
         "index.html"
       ],
-      "bytes": 16799
+      "bytes": 16790
     },
     {
       "obs": "obs-105a4eee",
